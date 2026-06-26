@@ -1,0 +1,84 @@
+<%- include('partials/layout-start') %>
+<h1 style="margin:0 0 20px">Dashboard</h1>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-value"><%= totals.total %></div>
+    <div class="stat-label">Total Leads</div>
+  </div>
+  <div class="stat-card accent">
+    <div class="stat-value">$<%= totals.pipeline ? Number(totals.pipeline).toLocaleString('en-AU',{minimumFractionDigits:0,maximumFractionDigits:0}) : '0' %></div>
+    <div class="stat-label">Pipeline Value</div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-value">$<%= totals.won ? Number(totals.won).toLocaleString('en-AU',{minimumFractionDigits:0,maximumFractionDigits:0}) : '0' %></div>
+    <div class="stat-label">Donations Won</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= myCount %></div>
+    <div class="stat-label">My Leads</div>
+  </div>
+</div>
+
+<div class="dash-cols">
+  <section class="card">
+    <h2>Leads by Status</h2>
+    <table>
+      <thead><tr><th>Status</th><th>Count</th></tr></thead>
+      <tbody>
+        <% statusCounts.forEach(r => { %>
+        <tr><td><span class="status-badge status-<%= r.status %>"><%= r.status.replace(/_/g,' ') %></span></td><td><strong><%= r.count %></strong></td></tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Leads by Stage</h2>
+    <table>
+      <thead><tr><th>Stage</th><th>Count</th></tr></thead>
+      <tbody>
+        <% stageCounts.forEach(r => { %>
+        <tr><td><%= r.opportunity_stage %></td><td><strong><%= r.count %></strong></td></tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+
+  <% if (followups.length) { %>
+  <section class="card">
+    <h2>Upcoming Follow-ups</h2>
+    <table>
+      <thead><tr><th>When</th><th>Lead</th><th>Note</th></tr></thead>
+      <tbody>
+        <% followups.forEach(f => { %>
+        <tr>
+          <td style="white-space:nowrap"><%= new Date(f.next_follow_up_at).toLocaleString('en-AU',{dateStyle:'short',timeStyle:'short'}) %></td>
+          <td><a href="/leads/<%= f.lead_id %>"><%= f.company_name %></a><br><small><%= f.reference_number %></small></td>
+          <td class="muted"><%= f.note.slice(0,60) %><%= f.note.length>60?'…':'' %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+  <% } %>
+</div>
+
+<section class="card">
+  <h2>Recently Updated Leads</h2>
+  <table>
+    <thead><tr><th>Ref</th><th>Company</th><th>Status</th><th>Owner</th><th>Updated</th></tr></thead>
+    <tbody>
+      <% recent.forEach(l => { %>
+      <tr>
+        <td><a href="/leads/<%= l.id %>"><%= l.reference_number %></a></td>
+        <td><%= l.company_name %></td>
+        <td><span class="status-badge status-<%= l.status %>"><%= l.status.replace(/_/g,' ') %></span></td>
+        <td class="muted"><%= l.owner || '-' %></td>
+        <td class="muted"><%= new Date(l.updated_at).toLocaleString('en-AU',{dateStyle:'short',timeStyle:'short'}) %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('partials/layout-end') %>

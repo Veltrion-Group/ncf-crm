@@ -1,0 +1,117 @@
+<%- include('../partials/layout-start') %>
+
+<section class="card">
+  <p><a href="/leads">Back</a> &nbsp; <a href="/leads/<%= lead.id %>/edit">Edit Details</a></p>
+  <h1><%= lead.company_name %> <small><%= lead.reference_number %></small></h1>
+  <div class="lead-contact-panel">
+    <p class="lead-contact-name"><%= [lead.contact_first_name, lead.contact_last_name].filter(Boolean).join(' ') || 'No contact name' %></p>
+    <div class="lead-contact-lines">
+      <p><strong>Email:</strong> <%= lead.email || 'No email' %></p>
+      <p><strong>Mobile:</strong> <%= lead.phone || 'No mobile' %></p>
+      <p><strong>Secondary (Landline):</strong> <%= lead.phone_secondary || 'No secondary phone' %></p>
+    </div>
+  </div>
+  <% if (lead.abn) { %><p>ABN: <strong><%= lead.abn %></strong></p><% } %>
+  <div class="lead-meta-row">
+    <span class="status-badge status-<%= lead.status %>"><%= lead.status.replace(/_/g, ' ') %></span>
+    <span class="lead-meta-chip">Stage: <strong><%= lead.opportunity_stage %></strong></span>
+    <span class="lead-meta-chip">Tier: <strong><%= lead.donation_tier || '-' %></strong></span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Call Note</h2>
+  <form method="post" action="/leads/<%= lead.id %>/notes">
+    <textarea name="note" required placeholder="Call notes are timestamped automatically"></textarea>
+    <div class="grid">
+      <label>Outcome<input name="outcome"></label>
+      <label>Next follow-up<input type="datetime-local" name="next_follow_up_at"></label>
+      <label>Status
+        <select name="status">
+          <option value="">No change</option>
+          <option>new</option>
+          <option>contacted</option>
+          <option>interested</option>
+          <option>invoice_sent</option>
+          <option>paid</option>
+          <option>not_interested</option>
+        </select>
+      </label>
+      <label>Stage
+        <select name="opportunity_stage">
+          <option value="">No change</option>
+          <% ['prospecting','qualification','needs_analysis','proposal','negotiation','commitment','closed_won','closed_lost'].forEach(s=>{ %>
+          <option value="<%= s %>"><%= s.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase()) %></option>
+          <% }) %>
+        </select>
+      </label>
+    </div>
+    <button>Add Note</button>
+  </form>
+
+  <% notes.forEach(n => { %>
+  <article class="note">
+    <strong><%= new Date(n.created_at).toLocaleString('en-AU') %> - <%= n.user_name %></strong>
+    <p><%= n.note %></p>
+    <small><%= n.outcome || '' %></small>
+  </article>
+  <% }) %>
+</section>
+
+<section class="card">
+  <h2>Email Templates</h2>
+  <div class="actions">
+    <form method="post" action="/leads/<%= lead.id %>/send-proposal">
+      <button>Send Proposal</button>
+    </form>
+    <a class="button secondary" href="/leads/<%= lead.id %>/proposal.pdf">Download Proposal PDF</a>
+    <a class="button secondary" href="/leads/<%= lead.id %>/email/custom">Custom Email</a>
+    <% templates.filter(t => t.template_key !== 'proposal-send').forEach(t => { %>
+    <a class="button" href="/leads/<%= lead.id %>/email/<%= t.id %>"><%= t.name %></a>
+    <% }) %>
+  </div>
+
+  <h3>Email Log</h3>
+  <table>
+    <% emails.forEach(e => { %>
+    <tr>
+      <td><%= new Date(e.sent_at).toLocaleString('en-AU') %></td>
+      <td><%= e.to_email %></td>
+      <td><%= e.subject %></td>
+    </tr>
+    <% }) %>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Invoices and Receipts</h2>
+  <form method="post" action="/leads/<%= lead.id %>/invoices" class="inline">
+    <input name="amount" type="number" step="0.01" placeholder="Donation amount" required>
+    <button>Create Invoice</button>
+  </form>
+
+  <table>
+    <tr><th>Invoice</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+    <% invoices.forEach(inv => { %>
+    <tr>
+      <td><%= inv.invoice_number %></td>
+      <td>$<%= Number(inv.amount).toFixed(2) %></td>
+      <td><%= inv.status %></td>
+      <td class="invoice-actions-cell">
+        <div class="invoice-actions">
+          <form method="post" action="/invoices/<%= inv.id %>/send-invoice">
+            <button class="secondary">Send Invoice Email</button>
+          </form>
+          <form method="post" action="/invoices/<%= inv.id %>/record-payment" class="invoice-payment-form">
+            <input name="payment_reference" placeholder="Payment Reference" required>
+            <button>Record Payment</button>
+          </form>
+          <small class="muted">A receipt email is sent automatically after payment is recorded.</small>
+        </div>
+      </td>
+    </tr>
+    <% }) %>
+  </table>
+</section>
+
+<%- include('../partials/layout-end') %>

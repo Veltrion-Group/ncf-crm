@@ -1,0 +1,35 @@
+{
+  "name": "ncf-veltrion-crm",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node src/db-init.js",
+    "seed": "node src/seed.js",
+    "check": "node --check src/server.js && node --check src/db.js && node --check src/services/email.js && node --check src/services/payway.js && node --check src/services/importer.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.943.0",
+    "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "csv-parse": "^5.6.0",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "html-to-text": "^9.0.5",
+    "multer": "^2.0.2",
+    "nanoid": "^5.1.6",
+    "nodemailer": "^9.0.1",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.22.0",
+    "read-excel-file": "^5.8.8",
+    "sanitize-html": "^2.17.0"
+  }
+}

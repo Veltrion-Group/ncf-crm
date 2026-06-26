@@ -1,0 +1,48 @@
+<%- include('../partials/layout-start') %>
+<section class="card">
+  <h1>New Lead</h1>
+  <form method="post" action="/leads" class="grid">
+    <label>Company<input name="company_name" required></label>
+    <label>ABN<input name="abn"></label>
+    <label>First name<input name="contact_first_name"></label>
+    <label>Last name<input name="contact_last_name"></label>
+    <label>Job Title<input name="job_title"></label>
+    <label>Email<input type="email" name="email"></label>
+    <label>Mobile<input name="phone"></label>
+    <label>Secondary Phone (Landline)<input name="phone_secondary"></label>
+    <label>Status
+      <select name="status">
+        <option>new</option>
+        <option>contacted</option>
+        <option>interested</option>
+      </select>
+    </label>
+    <label>Stage
+      <select name="opportunity_stage">
+        <option value="prospecting">Prospecting</option>
+        <option value="qualification">Qualification</option>
+        <option value="needs_analysis">Needs Analysis</option>
+        <option value="proposal">Proposal</option>
+        <option value="negotiation">Negotiation</option>
+        <option value="commitment">Commitment</option>
+        <option value="closed_won">Closed Won</option>
+        <option value="closed_lost">Closed Lost</option>
+      </select>
+    </label>
+    <label>Tier
+      <select name="donation_tier">
+        <option></option>
+        <option>Community Supporter</option>
+        <option>Business Supporter</option>
+        <option>Major Supporter</option>
+        <option>Principal Supporter</option>
+      </select>
+    </label>
+    <label>Revenue Band<input name="revenue_band" placeholder="e.g. $0-$1M"></label>
+    <label>Industry<input name="industry"></label>
+    <label>Expected Amount<input name="expected_amount" type="number" step="0.01"></label>
+    <label>Source<input name="source" value="manual"></label>
+    <button>Save Lead</button>
+  </form>
+</section>
+<%- include('../partials/layout-end') %>

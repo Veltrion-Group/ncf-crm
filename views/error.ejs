@@ -1,0 +1,1 @@
+<%- include('partials/layout-start', { user: (typeof user !== 'undefined' ? user : null), flash: (typeof flash !== 'undefined' ? flash : null) }) %><section class="card"><h1>Error</h1><p><%= error.message %></p></section><%- include('partials/layout-end', { user: (typeof user !== 'undefined' ? user : null) }) %>

@@ -1,0 +1,13 @@
+<%- include('../partials/layout-start') %>
+<section class="card narrow">
+  <h1>My Profile</h1>
+  <form method="post" action="/profile" class="grid">
+    <label>First Name<input name="first_name" value="<%= profile.first_name || '' %>" required></label>
+    <label>Last Name<input name="last_name" value="<%= profile.last_name || '' %>" required></label>
+    <label>Email<input type="email" name="email" value="<%= profile.email %>" required></label>
+    <label>Role<input value="<%= profile.role %>" disabled></label>
+    <label>New Password (optional)<input type="password" name="password" minlength="8" placeholder="Leave blank to keep current password"></label>
+    <label style="grid-column:1/-1"><button>Save Profile</button></label>
+  </form>
+</section>
+<%- include('../partials/layout-end') %>

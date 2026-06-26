@@ -1,0 +1,23 @@
+<%- include('../partials/layout-start') %>
+<section class="auth-page">
+	<a class="auth-return" href="<%= process.env.NCF_WEBSITE || '#' %>">Return to National Cancer Foundation</a>
+
+	<section class="auth-card" aria-label="Login form">
+		<div class="auth-logo">NCF</div>
+		<h1>Welcome to NCF CRM</h1>
+		<p class="auth-copy">Access your team workspace to manage leads, send communications, and track fundraising activity.</p>
+		<h2>Sign in</h2>
+		<p class="auth-subcopy">Enter your email and password to continue</p>
+		<form method="post" class="auth-form">
+			<label>Email address
+				<input type="email" name="email" autocomplete="email" required>
+			</label>
+			<label>Password
+				<input type="password" name="password" autocomplete="current-password" required>
+			</label>
+			<button type="submit">Sign in</button>
+		</form>
+		<p class="auth-legal">&copy; <%= new Date().getFullYear() %> Veltrion Group Pty Ltd.All rights reserved.</p>
+	</section>
+</section>
+<%- include('../partials/layout-end') %>

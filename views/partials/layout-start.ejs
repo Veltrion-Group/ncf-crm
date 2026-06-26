@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NCF CRM</title>
+  <link rel="stylesheet" href="/public/css/app.css">
+</head>
+<body>
+<% if (typeof user !== 'undefined' && user) { %>
+  <!-- Top header -->
+  <header class="app-header">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">&#9776;</button>
+    <a href="/" class="header-brand">
+      <img src="https://pub-08ef09a6b27244ca90ba7a98d84bad26.r2.dev/veltrion_white.png" alt="National Cancer Foundation" class="header-brand-logo">
+      <span class="header-logo">National Cancer Foundation CRM</span>
+    </a>
+    <div class="header-spacer"></div>
+    <div class="header-user">
+      <em><%= user.name %></em>
+      <a class="button secondary header-profile-btn" href="/profile">Profile</a>
+      <form method="post" action="/logout"><button type="submit">Logout</button></form>
+    </div>
+  </header>
+
+  <!-- Mobile overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Layout shell -->
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <a href="/">&#9632; Dashboard</a>
+        <div class="sidebar-section">Leads</div>
+        <a href="/leads">All Leads</a>
+        <a href="/leads/new">New Lead</a>
+        <% if (typeof user !== 'undefined' && user && user.role === 'admin') { %>
+        <a href="/imports/new">Import Leads</a>
+        <div class="sidebar-section">Admin</div>
+        <a href="/users">Users</a>
+        <% } %>
+        <div class="sidebar-section">Quick Links</div>
+        <a href="https://webmail.ncfwa.org.au" target="_blank" rel="noopener">&#9993; Webmail</a>
+        <a href="https://www.payway.com.au" target="_blank" rel="noopener">&#128179; PayWay</a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="app-main">
+      <% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.message %></div><% } %>
+<% } else { %>
+  <main class="app-main" style="margin:0 auto;max-width:980px;padding-top:34px;">
+    <% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.message %></div><% } %>
+<% } %>

@@ -1,0 +1,25 @@
+  </main>
+<% if (typeof user !== 'undefined' && user) { %>
+</div><!-- /.app-shell -->
+
+<footer class="app-footer">&copy; <%= new Date().getFullYear() %> Veltrion Group Pty Ltd. All rights reserved.</footer>
+
+<script>
+  const toggle = document.getElementById('sidebarToggle');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+  if (toggle && sidebar && overlay) {
+    toggle.addEventListener('click', () => {
+      const open = sidebar.classList.toggle('open');
+      overlay.classList.toggle('show', open);
+    });
+    overlay.addEventListener('click', closeSidebar);
+  }
+  document.querySelectorAll('.sidebar nav a').forEach(a => {
+    if (a.getAttribute('href') === location.pathname) a.classList.add('active');
+  });
+</script>
+<% } %>
+</body>
+</html>
