@@ -1,0 +1,21 @@
+<%- include('../partials/layout-start') %>
+<section class="card narrow">
+  <h1>New User</h1>
+  <form method="post" action="/users" class="grid">
+    <label>First Name<input name="first_name" required></label>
+    <label>Last Name<input name="last_name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" required minlength="8"></label>
+    <label>Role
+      <select name="role">
+        <option value="sales">Sales (limited)</option>
+        <option value="admin">Admin (full access)</option>
+      </select>
+    </label>
+    <label style="grid-column:1/-1">
+      <button>Create User</button>
+      &nbsp; <a href="/users">Cancel</a>
+    </label>
+  </form>
+</section>
+<%- include('../partials/layout-end') %>

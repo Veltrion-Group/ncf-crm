@@ -1,0 +1,41 @@
+<%- include('../partials/layout-start') %>
+<section class="card">
+  <h1>Review Import Mapping</h1>
+  <p>File: <strong><%= filename %></strong></p>
+  <p>Choose where each incoming column should be mapped. Any column set to Ignore will be stored in custom fields only.</p>
+
+  <form method="post" action="/imports/confirm">
+    <table>
+      <tr>
+        <th>Incoming Column</th>
+        <th>Map To</th>
+        <th>Sample Data</th>
+      </tr>
+      <% headers.forEach(h => { %>
+        <tr>
+          <td><strong><%= h.original %></strong></td>
+          <td>
+            <select name="mapping[<%= h.normal %>]">
+              <option value="">Ignore</option>
+              <% importFields.forEach(f => { %>
+                <option value="<%= f.key %>" <%= suggested[h.normal] === f.key ? 'selected' : '' %>><%= f.label %></option>
+              <% }) %>
+            </select>
+          </td>
+          <td>
+            <% const samples = sampleRows.map(r => r[h.original]).filter(v => v !== undefined && v !== null && String(v).trim() !== '').slice(0, 3); %>
+            <%= samples.length ? samples.join(' | ') : '-' %>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+
+    <p class="muted">Tip: map your Job Title source column to Job Title so it appears in the lead list.</p>
+
+    <div class="actions">
+      <button type="submit">Import and Merge</button>
+      <a class="button secondary" href="/imports/new">Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/layout-end') %>

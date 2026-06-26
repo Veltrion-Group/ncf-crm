@@ -1,0 +1,30 @@
+<%- include('../partials/layout-start') %>
+<section class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <h1>Users</h1>
+    <a class="button" href="/users/new">+ New User</a>
+  </div>
+  <table>
+    <thead><tr><th>First Name</th><th>Last Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+      <% users.forEach(u => { %>
+      <tr>
+        <td><%= u.first_name || '' %></td>
+        <td><%= u.last_name || '' %></td>
+        <td><%= u.email %></td>
+        <td><span class="role-badge role-<%= u.role %>"><%= u.role %></span></td>
+        <td><%- u.is_active ? '<span style="color:#16a34a">Active</span>' : '<span class="muted">Inactive</span>' %></td>
+        <td class="muted"><%= new Date(u.created_at).toLocaleDateString('en-AU') %></td>
+        <td>
+          <form method="post" action="/users/<%= u.id %>/toggle" style="display:inline">
+            <button class="secondary" style="padding:6px 10px;font-size:.85em" onclick="return confirm('<%= u.is_active ? 'Deactivate' : 'Activate' %> this user?')">
+              <%= u.is_active ? 'Deactivate' : 'Activate' %>
+            </button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('../partials/layout-end') %>

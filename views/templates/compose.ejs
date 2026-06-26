@@ -1,0 +1,60 @@
+<%- include('../partials/layout-start') %>
+<div class="compose-head">
+  <div>
+    <h1 class="compose-title">Compose Email</h1>
+    <p class="muted compose-subtitle">Lead: <strong><%= lead.company_name %></strong> &mdash; <%= lead.reference_number %></p>
+  </div>
+  <a class="button secondary" href="/leads/<%= lead.id %>">Cancel</a>
+</div>
+
+<form method="post" id="emailForm">
+  <div class="card compose-topcard">
+    <% if (template && template.template_key === 'proposal-send') { %>
+      <p class="muted" style="margin:0 0 10px">A branded proposal PDF will be attached automatically when this email is sent.</p>
+    <% } %>
+    <div class="grid compose-topgrid">
+      <label>To
+        <input name="to" type="email" id="toField" value="<%= lead.email || '' %>" required>
+      </label>
+      <label>Subject
+        <input name="subject" id="subjectField" value="<%= subject %>" required>
+      </label>
+    </div>
+  </div>
+
+  <div class="compose-grid">
+    <div class="card compose-panel">
+      <div class="compose-panel-head">
+        <h2 class="compose-panel-title">Message</h2>
+        <span class="muted compose-panel-help">Visual editor</span>
+      </div>
+      <div id="richEditor" class="compose-rich-editor" contenteditable="true"><%- html %></div>
+      <input type="hidden" name="html" id="htmlField">
+    </div>
+  </div>
+
+  <div class="compose-actions">
+    <button type="submit">&#9993; Send Email</button>
+    <span class="muted compose-to">Will be sent to: <strong id="toPreview"><%= lead.email || '' %></strong></span>
+  </div>
+</form>
+
+<script>
+  const richEditor = document.getElementById('richEditor');
+  const htmlField = document.getElementById('htmlField');
+  const toField = document.getElementById('toField');
+  const toPreview = document.getElementById('toPreview');
+
+  toField.addEventListener('input', () => {
+    toPreview.textContent = toField.value;
+  });
+
+  document.getElementById('emailForm').addEventListener('submit', () => {
+    htmlField.value = richEditor.innerHTML;
+  });
+
+  htmlField.value = richEditor.innerHTML;
+</script>
+
+<%- include('../partials/layout-end') %>
+
